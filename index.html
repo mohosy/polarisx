@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polarisx | Consensus Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Polarisx</h1>
+      <p>Raft-style consensus simulation with leader elections, heartbeats, and log replication.</p>
+    </header>
+
+    <section class="panel controls">
+      <label>
+        Base network latency (ticks)
+        <input id="latency" type="range" min="1" max="10" value="3" />
+        <span id="latencyVal"></span>
+      </label>
+      <label>
+        Message drop rate
+        <input id="dropRate" type="range" min="0" max="40" value="8" />
+        <span id="dropRateVal"></span>
+      </label>
+      <label>
+        Command interval
+        <input id="cmdInterval" type="range" min="4" max="24" value="9" />
+        <span id="cmdIntervalVal"></span>
+      </label>
+      <div class="buttons">
+        <button id="toggle">Pause</button>
+        <button id="partition">Partition Leader</button>
+        <button id="heal">Heal Network</button>
+        <button id="reset">Reset Cluster</button>
+      </div>
+    </section>
+
+    <section class="panel stats" id="stats"></section>
+
+    <section class="panel canvas-wrap">
+      <canvas id="cluster" width="1200" height="620"></canvas>
+      <p class="hint">Green = leader, amber = candidate, blue = follower. Lines show message flow.</p>
+    </section>
+
+    <section class="panel events-wrap">
+      <h2>Consensus Events</h2>
+      <ul id="events"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
